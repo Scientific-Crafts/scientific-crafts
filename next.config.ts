@@ -15,8 +15,8 @@ const nextConfig: NextConfig = {
     remotePatterns: [
       {
         protocol: "https",
-        hostname: "arsen-2005.github.io",
-        pathname: "/scientific-crafts/**",
+        hostname: "scientific-crafts.github.io",
+        pathname: "/cdn/**",
         port: ""
       }
     ]
