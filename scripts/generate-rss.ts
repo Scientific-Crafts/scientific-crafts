@@ -49,7 +49,7 @@ async function generateRSS(locale: LangCodeType) {
           copyright: `${meta.copyright}, ${new Date().getFullYear()}, ${meta.author}`,
           category: "Science",
           author: {
-               link: "https://github.com/ArsenGabrielyan",
+               link: "https://github.com/Arsen-2005",
                name: meta.author
           },
           feedLinks: {
@@ -70,7 +70,7 @@ async function generateRSS(locale: LangCodeType) {
                category: post.categories.map(name => ({ name })),
                image: `${SITE_URL}${post.thumbnail}`,
                author: [{
-                    link: "https://github.com/ArsenGabrielyan",
+                    link: "https://github.com/Arsen-2005",
                     name: meta.author
                }]
           })

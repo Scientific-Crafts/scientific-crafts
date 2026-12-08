@@ -17,7 +17,7 @@ export default function SiteFooter(){
                               </Link>
                          </Button>
                          <Button variant="ghost" size="icon-lg" title={t("github")} asChild>
-                              <Link href="https://github.com/ArsenGabrielyan/scientific-crafts" target="_blank" rel="noreferrer noopener nofollow">
+                              <Link href="https://github.com/Arsen-2005/scientific-crafts" target="_blank" rel="noreferrer noopener nofollow">
                                    <SiGithub className="size-5"/>
                               </Link>
                          </Button>

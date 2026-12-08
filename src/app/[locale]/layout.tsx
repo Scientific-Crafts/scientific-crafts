@@ -36,7 +36,7 @@ export const generateMetadata = async({params}: LayoutProps<"/[locale]">): Promi
     description: t("desc"),
     alternates: createMetaAlternates(locale),
     authors: {
-      url: "https://github.com/ArsenGabrielyan",
+      url: "https://github.com/Arsen-2005",
       name: t("author")
     },
     applicationName: t("title.short"),

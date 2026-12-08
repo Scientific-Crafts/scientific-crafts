@@ -31,5 +31,5 @@ export function createMetaAlternates(locale: LangCodeType, url?: string): Metada
      }
 }
 
-export const absoluteCDN = (filePath?: string) => `https://arsengabrielyan.github.io/scientific-crafts${filePath}`
+export const absoluteCDN = (filePath?: string) => `https://arsen-2005.github.io/scientific-crafts${filePath}`
 export const getErrorMessage = (err: unknown) => err instanceof Error ? err.message : String(err)
