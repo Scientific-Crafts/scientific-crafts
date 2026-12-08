@@ -1,14 +1,14 @@
 <p align="center">
-     <img src="https://raw.githubusercontent.com/Arsen-2005/scientific-crafts/refs/heads/main/.github/logo-main.png" alt="Scientific Crafts" width="150" height="150"/>
+     <img src="https://raw.githubusercontent.com/Scientific-Crafts/scientific-crafts/refs/heads/main/.github/logo-main.png" alt="Scientific Crafts" width="150" height="150"/>
 </p>
 <h1 align="center">Scientific Crafts</h1>
 <p align="center">A standalone science project featuring exciting experiments and templates that make physics, chemistry, STEM, and science more engaging.</p>
 <p align="center">
      <a href="https://gitafizika.vercel.app/">Visit Website</a>
      &nbsp;&middot;&nbsp;
-     <a href="https://github.com/Arsen-2005/scientific-crafts/issues/new?assignees=&labels=&template=bug_report.md&title=">Report bug</a>
+     <a href="https://github.com/Scientific-Crafts/scientific-crafts/issues/new?assignees=&labels=&template=bug_report.md&title=">Report bug</a>
      &nbsp;&middot;&nbsp;
-     <a href="https://github.com/Arsen-2005/scientific-crafts/issues/new?assignees=&labels=&template=feature_request.md&title=">Request Feature</a>
+     <a href="https://github.com/Scientific-Crafts/scientific-crafts/issues/new?assignees=&labels=&template=feature_request.md&title=">Request Feature</a>
 </p>
 
 ![Version][version-shield]
@@ -74,27 +74,27 @@ Distributed under the MIT License. See [LICENSE.md][license-url] for more inform
 > [Arsen's Website][personal-site-url]
 
 <!-- Markdown stats links -->
-[star-history-chart]: https://api.star-history.com/svg?repos=Arsen-2005/scientific-crafts&type=Date
-[star-history-url]: https://api.star-history.com/svg?repos=Arsen-2005/scientific-crafts&type=Date
-[contributors-shield]: https://img.shields.io/github/contributors/Arsen-2005/scientific-crafts.svg?style=for-the-badge
-[contributors-url]: https://github.com/Arsen-2005/scientific-crafts/graphs/contributors
-[top-contributors]: https://contrib.rocks/image?repo=Arsen-2005/scientific-crafts
-[forks-shield]: https://img.shields.io/github/forks/Arsen-2005/scientific-crafts.svg?style=for-the-badge
-[forks-url]: https://github.com/Arsen-2005/scientific-crafts/network/members
-[stars-shield]: https://img.shields.io/github/stars/Arsen-2005/scientific-crafts.svg?style=for-the-badge
-[stars-url]: https://github.com/Arsen-2005/scientific-crafts/stargazers
-[issues-shield]: https://img.shields.io/github/issues/Arsen-2005/scientific-crafts.svg?style=for-the-badge
-[issues-url]: https://github.com/Arsen-2005/scientific-crafts/issues
-[license-shield]: https://img.shields.io/github/license/Arsen-2005/scientific-crafts?style=for-the-badge
-[license-url]: https://github.com/Arsen-2005/scientific-crafts/blob/main/LICENSE.md
-[created-at-shield]: https://img.shields.io/github/created-at/Arsen-2005/scientific-crafts?style=for-the-badge
-[repo-size-shield]: https://img.shields.io/github/repo-size/Arsen-2005/scientific-crafts?style=for-the-badge
-[code-of-conduct-url]: https://github.com/Arsen-2005/scientific-crafts/blob/main/CODE_OF_CONDUCT.md
-[contributing-url]: https://github.com/Arsen-2005/scientific-crafts/blob/main/CONTRIBUTING.md
-[changelog-url]: https://github.com/Arsen-2005/scientific-crafts/blob/main/CHANGELOG.md
+[star-history-chart]: https://api.star-history.com/svg?repos=Scientific-Crafts/scientific-crafts&type=Date
+[star-history-url]: https://api.star-history.com/svg?repos=Scientific-Crafts/scientific-crafts&type=Date
+[contributors-shield]: https://img.shields.io/github/contributors/Scientific-Crafts/scientific-crafts.svg?style=for-the-badge
+[contributors-url]: https://github.com/Scientific-Crafts/scientific-crafts/graphs/contributors
+[top-contributors]: https://contrib.rocks/image?repo=Scientific-Crafts/scientific-crafts
+[forks-shield]: https://img.shields.io/github/forks/Scientific-Crafts/scientific-crafts.svg?style=for-the-badge
+[forks-url]: https://github.com/Scientific-Crafts/scientific-crafts/network/members
+[stars-shield]: https://img.shields.io/github/stars/Scientific-Crafts/scientific-crafts.svg?style=for-the-badge
+[stars-url]: https://github.com/Scientific-Crafts/scientific-crafts/stargazers
+[issues-shield]: https://img.shields.io/github/issues/Scientific-Crafts/scientific-crafts.svg?style=for-the-badge
+[issues-url]: https://github.com/Scientific-Crafts/scientific-crafts/issues
+[license-shield]: https://img.shields.io/github/license/Scientific-Crafts/scientific-crafts?style=for-the-badge
+[license-url]: https://github.com/Scientific-Crafts/scientific-crafts/blob/main/LICENSE.md
+[created-at-shield]: https://img.shields.io/github/created-at/Scientific-Crafts/scientific-crafts?style=for-the-badge
+[repo-size-shield]: https://img.shields.io/github/repo-size/Scientific-Crafts/scientific-crafts?style=for-the-badge
+[code-of-conduct-url]: https://github.com/Scientific-Crafts/scientific-crafts/blob/main/CODE_OF_CONDUCT.md
+[contributing-url]: https://github.com/Scientific-Crafts/scientific-crafts/blob/main/CONTRIBUTING.md
+[changelog-url]: https://github.com/Scientific-Crafts/scientific-crafts/blob/main/CHANGELOG.md
 [website-url]: https://gitafizika.vercel.app/
-[version-shield]: https://img.shields.io/github/package-json/v/Arsen-2005/scientific-crafts?style=for-the-badge
-[vercel-stats-shield]: https://vercelbadge.vercel.app/api/Arsen-2005/scientific-crafts?style=for-the-badge
+[version-shield]: https://img.shields.io/github/package-json/v/Scientific-Crafts/scientific-crafts?style=for-the-badge
+[vercel-stats-shield]: https://vercelbadge.vercel.app/api/Scientific-Crafts/scientific-crafts?style=for-the-badge
 
 <!-- Languages -->
 [nextjs-shield]: https://img.shields.io/badge/next%20js-000000?style=for-the-badge&logo=nextdotjs&logoColor=white
