@@ -3,17 +3,19 @@ import { Search } from "lucide-react";
 import { Button } from "./ui/button";
 import { Popover, PopoverContent, PopoverTrigger } from "./ui/popover";
 import { ButtonGroup } from "./ui/button-group";
-import { useRouter } from "@/i18n/navigation";
+import { useRouter } from "next/navigation";
 import SearchField from "./fields/search";
 import { getSearchSchema } from "@/lib/schemas";
 import type { SearchType } from "@/lib/types";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { Controller, useForm } from "react-hook-form";
-import { useTranslations } from "next-intl";
+import { useTranslation } from "react-i18next";
 
 export default function SearchPopup(){
      const router = useRouter();
-     const validationTxt = useTranslations("search.validation")
+     const {t: validationTxt} = useTranslation("content",{
+          keyPrefix: "search.validation"
+     })
      const form = useForm<SearchType>({
           resolver: zodResolver(getSearchSchema(validationTxt)),
           defaultValues: {
@@ -25,7 +27,9 @@ export default function SearchPopup(){
           const params = new URLSearchParams({ query });
           router.push(`/experiments?${params.toString()}`);
      }
-     const t = useTranslations("buttons")
+     const {t} = useTranslation(undefined,{
+          keyPrefix: "buttons"
+     })
      return (
           <Popover>
                <PopoverTrigger asChild>

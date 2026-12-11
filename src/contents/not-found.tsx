@@ -1,9 +1,12 @@
+"use client"
 import { Button } from "@/components/ui/button";
-import { useTranslations } from "next-intl";
-import { Link } from "@/i18n/navigation";
+import { useTranslation } from "react-i18next";
+import Link from "next/link";
 
 export default function NotFoundContent(){
-     const t = useTranslations("not-found");
+     const {t} = useTranslation("main",{
+          keyPrefix: "not-found"
+     });
      return (
           <div className="p-5 flex justify-center items-center flex-col min-h-screen space-y-3">
                <h1 className="text-7xl tracking-tight font-extrabold lg:text-9xl text-primary text-center">404</h1>

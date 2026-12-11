@@ -1,17 +1,22 @@
+"use client"
 import { Button } from "../ui/button";
 import { Badge } from "../ui/badge";
 import Image from "next/image";
 import { Card, CardHeader, CardAction, CardTitle, CardDescription, CardFooter } from "../ui/card";
 import type { ExperimentMetadata } from "@/lib/types/experiment";
-import { Link } from "@/i18n/navigation";
-import { useTranslations } from "next-intl";
+import Link from "next/link";
+import { useTranslation } from "react-i18next";
 
 interface ExperimentCardProps{
      data: ExperimentMetadata
 }
 export default function ExperimentCard({data}: ExperimentCardProps){
-     const btnTxt = useTranslations("buttons")
-     const t = useTranslations("experiments.filters")
+     const {t: btnTxt} = useTranslation(undefined,{
+          keyPrefix: "buttons"
+     })
+     const {t} = useTranslation("content",{
+          keyPrefix: "experiments.filters"
+     })
      return (
           <Card className="relative mx-auto w-full max-w-sm pt-0">
                <Image

@@ -1,14 +1,17 @@
+"use client"
 import type { ExperimentMetadata } from "@/lib/types/experiment";
 import ExperimentCard from "../cards/experiment";
 import { Empty, EmptyDescription, EmptyHeader, EmptyMedia, EmptyTitle } from "../ui/empty";
 import { FlaskConical } from "lucide-react";
-import { useTranslations } from "next-intl";
+import { useTranslation } from "react-i18next";
 
 interface ExperimentsListProps{
      experiments: ExperimentMetadata[]
 }
 export default function ExperimentsList({experiments}: ExperimentsListProps){
-     const t = useTranslations("experiments.empty")
+     const {t} = useTranslation("content",{
+          keyPrefix: "experiments.empty"
+     })
      return experiments.length===0 ? (
           <Empty>
                <EmptyHeader>

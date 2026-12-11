@@ -14,50 +14,93 @@ import type { SearchPageMode, SearchType, SortType, ExperimentFilterName, Experi
 import type { ExperimentMetadata } from "@/lib/types/experiment";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { FilterX, Search, ShieldCheck } from "lucide-react";
-import { usePathname, useRouter } from "@/i18n/navigation";
-import { useState } from "react";
+import { usePathname, useRouter, useSearchParams } from "next/navigation";
+import { useState, useMemo, useEffect } from "react";
 import { Controller, useForm } from "react-hook-form";
-import { useTranslations } from "next-intl";
+import { useTranslation } from "react-i18next";
 
 interface ExperimentsMainContentProps {
-     initialQuery?: string
-     initialCategory?: ExperimentFilterName
-     initialDifficulty?: ExperimentDifficulty
-     initialDuration?: ExperimentDuration
-     initialSelfGuided?: boolean
-     experiments: ExperimentMetadata[]
-     pageSize: number
-     currPage: number
-     categoryCounts: Record<ExperimentFilterName, number>
-     totalResults: number
-     allCount: number,
-     mode?: SearchPageMode
-     initialSort?: SortType
+     experiments: ExperimentMetadata[];
+     initialQuery?: string;
+     mode?: SearchPageMode;
 }
 export default function ExperimentsMainContent({
      experiments,
-     pageSize,
-     currPage,
-     categoryCounts,
-     totalResults,
-     allCount,
      initialQuery,
-     initialCategory,
-     initialDifficulty,
-     initialDuration,
-     initialSelfGuided,
-     initialSort,
      mode="search-page"
 }: ExperimentsMainContentProps){
      const router = useRouter()
      const pathname = usePathname()
+     const searchParams = useSearchParams();
+
+     const allowedPageSizes = [4, 8, 16, 24, 32, 48];
+     const requestedPageSize = Number(searchParams.get("pageSize"));
+     const pageSize = allowedPageSizes.includes(requestedPageSize) ? requestedPageSize : 8;
+     const query = searchParams.get("query") ?? "";
+     const requestedCategory = searchParams.get("category");
+
+     const category = EXPERIMENT_FILTER_NAMES.find(name => name === requestedCategory);
+     const requestedDifficulty = searchParams.get("difficulty");
+     const selectedDifficulty = DIFFICULTIES.find(value => value === requestedDifficulty);
+     const requestedDuration = searchParams.get("duration");
+     const selectedDuration = DURATIONS.find(value => value === requestedDuration);
+     const selectedSelfGuided = searchParams.get("selfGuided") === "true";
+     const selectedSort: SortType =searchParams.get("sort") === "oldest" ? "oldest" : "newest";
+
+     const { visibleExperiments, totalResults, allCount, categoryCounts, currPage } = useMemo(() => {
+          const normalizedQuery = query.trim().toLowerCase();
+          const tag = initialQuery?.trim().toLowerCase() ?? "";
+          const searchResults = experiments.filter(item =>
+          mode === "search-template"
+               ? item.tags.includes(tag)
+               : !normalizedQuery ||
+               item.title.toLowerCase().includes(normalizedQuery)
+          );
+          const filtered = searchResults.filter(item =>
+               (!category || item.categories.includes(category)) &&
+               (!selectedDifficulty || item.difficulty === selectedDifficulty) &&
+               (!selectedDuration || item.duration === selectedDuration) &&
+               (!selectedSelfGuided || item.selfGuided)
+          );
+          const sorted = [...filtered].sort((a, b) => selectedSort === "oldest" ? new Date(a.date).getTime() - new Date(b.date).getTime() : new Date(b.date).getTime() - new Date(a.date).getTime());
+
+          const categoryCounts = Object.fromEntries(
+               EXPERIMENT_FILTER_NAMES.map(name => [
+                    name,
+                    searchResults.filter(item => item.categories.includes(name)).length,
+               ])
+          ) as Record<ExperimentFilterName, number>;
+          const totalResults = sorted.length;
+          const totalPages = Math.max(1, Math.ceil(totalResults / pageSize));
+          const currPage = Math.min(
+               Math.max(Number(searchParams.get("page")) || 1, 1),
+               totalPages
+          );
+          const start = (currPage - 1) * pageSize;
+          return {
+               visibleExperiments: sorted.slice(start, start + pageSize),
+               totalResults,
+               allCount: searchResults.length,
+               categoryCounts,
+               currPage,
+          };
+     }, [experiments,query,initialQuery,mode,category,selectedDifficulty,selectedDuration,selectedSelfGuided,selectedSort,pageSize,searchParams ]);
+
      const [input, setInput] = useState(initialQuery ?? "")
-     const [currFilter, setCurrFilter] = useState<"all" | ExperimentFilterName>(initialCategory ?? "all")
-     const [difficulty, setDifficulty] = useState<ExperimentDifficulty | "">(initialDifficulty ?? "")
-     const [duration, setDuration] = useState<ExperimentDuration | "">(initialDuration ?? "")
-     const [selfGuided, setSelfGuided] = useState(initialSelfGuided ?? false)
-     const [sortType, setSortType] = useState<SortType>(initialSort ?? "newest");
-     const validationTxt = useTranslations("search.validation")
+     const currFilter = category ?? "all"
+     const difficulty = selectedDifficulty ?? ""
+     const duration = selectedDuration ?? ""
+     const selfGuided = selectedSelfGuided
+     const sortType = selectedSort
+
+     const {t: validationTxt} = useTranslation("content",{
+          keyPrefix: "search.validation"
+     })
+
+     useEffect(() => {
+          setInput(mode === "search-template"? initialQuery ?? "": query);
+     }, [query, initialQuery, mode]);
+
      const form = useForm<SearchType>({
           resolver: zodResolver(getSearchSchema(validationTxt)),
           defaultValues: {
@@ -66,7 +109,6 @@ export default function ExperimentsMainContent({
           mode: "onChange"
      })
      function handleSort(value: SortType) {
-          setSortType(value)
           const params = new URLSearchParams(window.location.search)
           params.set("page", "1")
           if (value === "newest") {
@@ -79,20 +121,19 @@ export default function ExperimentsMainContent({
           })
      }
      function handleSearch(value: string) {
-          setInput(value)
-          const params = new URLSearchParams(window.location.search)
-          params.set("page", "1")
-          if (value.trim()!=="") {
-               params.set("query", value.trim())
+          setInput(value);
+          const params = new URLSearchParams(window.location.search);
+          params.set("page", "1");
+          if (value.trim()) {
+               params.set("query", value.trim());
           } else {
-               params.delete("query")
+               params.delete("query");
           }
           router.replace(`${pathname}?${params.toString()}`, {
                scroll: false
-          })
+          });
      }
      function handleFilter(filter: "all" | ExperimentFilterName) {
-          setCurrFilter(filter)
           const params = new URLSearchParams(window.location.search)
           params.set("page", "1")
           if (filter === "all") {
@@ -105,7 +146,6 @@ export default function ExperimentsMainContent({
           })
      }
      function handleDifficulty(value: ExperimentDifficulty | "") {
-          setDifficulty(value)
           const params = new URLSearchParams(window.location.search)
           params.set("page", "1")
           if(value!=="") {
@@ -118,7 +158,6 @@ export default function ExperimentsMainContent({
           })
      }
      function handleDuration(value: ExperimentDuration | "") {
-          setDuration(value)
           const params = new URLSearchParams(window.location.search)
           params.set("page", "1")
           if(value!=="") {
@@ -131,7 +170,6 @@ export default function ExperimentsMainContent({
           })
      }
      function handleSelfGuided(value: boolean) {
-          setSelfGuided(value)
           const params = new URLSearchParams(window.location.search)
           params.set("page", "1")
           if (value) {
@@ -144,11 +182,7 @@ export default function ExperimentsMainContent({
           })
      }
      function handleClearFilters() {
-          setInput("")
-          setCurrFilter("all")
-          setDifficulty("")
-          setDuration("")
-          setSelfGuided(false)
+          setInput("");
           const params = new URLSearchParams(window.location.search)
           params.set("page", "1")
           params.delete("query")
@@ -161,22 +195,21 @@ export default function ExperimentsMainContent({
           })
      }
      const onSubmit = ({query}: SearchType) => {
-          const params = new URLSearchParams(window.location.search)
-          params.set("page", "1")
-          if (query.trim()) {
-               params.set("query", query.trim())
-          } else {
-               params.delete("query")
-          }
-          router.push(`${pathname}?${params.toString()}`, {
-               scroll: false
-          })
+          router.push(`/search/${encodeURIComponent(query.trim())}`);
      }
      const isEmpty = input.trim() === "" && currFilter === "all" && !difficulty && !duration && !selfGuided;
-     const t = useTranslations("experiments");
-     const sortTxt = useTranslations("sort")
-     const searchTxt = useTranslations("search");
-     const btnTxt = useTranslations("buttons")
+     const {t} = useTranslation("content",{
+          keyPrefix: "experiments"
+     })
+     const {t: sortTxt} = useTranslation(undefined,{
+          keyPrefix: "sort"
+     })
+     const {t: searchTxt} = useTranslation("content",{
+          keyPrefix: "search"
+     });
+     const {t: btnTxt} = useTranslation(undefined,{
+          keyPrefix: "buttons"
+     })
      return (
           <SiteLayout>
                <section className="w-full min-h-[64dvh] flex items-center justify-center bg-radial-[at_6%_4%] from-[#0069a8] via-background to-background px-4">
@@ -299,7 +332,7 @@ export default function ExperimentsMainContent({
                                    className="max-w-xs"
                               />
                          </div>
-                         <ExperimentsList experiments={experiments}/>
+                         <ExperimentsList experiments={visibleExperiments}/>
                          <PaginationWithLinks
                               totalCount={totalResults}
                               pageSize={pageSize}

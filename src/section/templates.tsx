@@ -1,15 +1,19 @@
 import TemplatesList from "@/components/lists/templates";
 import { Button } from "@/components/ui/button";
 import type { Template } from "@/lib/types";
-import { Link } from "@/i18n/navigation";
-import { useTranslations } from "next-intl";
+import Link from "next/link";
+import { useTranslation } from "react-i18next";
 
 interface TemplatesSectionProps{
      templates: Template[]
 }
 export default function TemplatesSection({templates}: TemplatesSectionProps){
-     const t = useTranslations("templates");
-     const btnTxt = useTranslations("buttons");
+     const {t} = useTranslation("content",{
+          keyPrefix: "templates"
+     });
+     const {t: btnTxt} = useTranslation(undefined,{
+          keyPrefix: "buttons"
+     })
      return (
           <section id="templates" className="w-full min-h-[90dvh] py-4 px-8 flex justify-center items-center scroll-mt-10">
                <div className="w-full max-w-360 flex justify-center items-center flex-col gap-4">

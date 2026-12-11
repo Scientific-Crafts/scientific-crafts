@@ -2,46 +2,81 @@
 import SiteLayout from "@/components/layout"
 import PaginationWithLinks from "@/components/pagination-with-links"
 import { Button } from "@/components/ui/button"
-import { useState } from "react"
+import { useEffect, useMemo, useState } from "react"
 import SearchField from "@/components/fields/search"
 import type { SortType, Template, TemplateFilterName } from "@/lib/types"
 import TemplatesList from "@/components/lists/templates"
-import { usePathname, useRouter } from "@/i18n/navigation"
+import { usePathname, useRouter, useSearchParams } from "next/navigation"
 import { FilterX } from "lucide-react"
 import SelectorField from "@/components/fields/selector"
 import { GET_SORT_VALUES, TEMPLATE_FILTER_NAMES } from "@/lib/constants"
-import { useTranslations } from "next-intl"
+import { useTranslation } from "react-i18next"
+import { useLocale } from "@/i18n/locale"
 
 interface TemplatesMainContentProps {
-     templates: Template[]
-     pageSize: number
-     currPage: number
-     categoryCounts: Record<TemplateFilterName, number>
-     totalResults: number
-     allCount: number
-     initialQuery?: string
-     initialCategory?: TemplateFilterName
-     initialSort?: SortType
+     templates: Template[];
 }
 
 export default function TemplatesMainContent({
      templates,
-     pageSize,
-     currPage,
-     categoryCounts,
-     totalResults,
-     allCount,
-     initialQuery,
-     initialCategory,
-     initialSort,
 }: TemplatesMainContentProps) {
      const router = useRouter()
      const pathname = usePathname()
-     const [input, setInput] = useState(initialQuery ?? "")
-     const [currFilter, setCurrFilter] = useState<"all" | TemplateFilterName>(initialCategory ?? "all")
-     const [sortType, setSortType] = useState<SortType>(initialSort ?? "newest");
+     const searchParams = useSearchParams();
+     const {locale} = useLocale()
+
+     const allowedPageSizes = [4, 8, 16, 24];
+
+     const requestedPageSize = Number(searchParams.get("pageSize"));
+     const pageSize = allowedPageSizes.includes(requestedPageSize) ? requestedPageSize : 8;
+
+     const query = searchParams.get("query") ?? "";
+     const category = TEMPLATE_FILTER_NAMES.find(name => name === searchParams.get("category"));
+
+     const sortType: SortType = searchParams.get("sort") === "oldest" ? "oldest" : "newest";
+
+     const { visibleTemplates, categoryCounts, totalResults, allCount, currPage } = useMemo(() => {
+          const normalizedQuery = query.trim().toLowerCase();
+
+          const searchResults = templates.filter(item =>!normalizedQuery || item.title[locale].toLowerCase().includes(normalizedQuery));
+
+          const filtered = searchResults.filter(item =>!category || item.categories.includes(category));
+
+          const sorted = [...filtered].sort((a, b) =>sortType === "oldest" ? new Date(a.date).getTime() - new Date(b.date).getTime() : new Date(b.date).getTime() - new Date(a.date).getTime());
+
+          const categoryCounts = Object.fromEntries(
+               TEMPLATE_FILTER_NAMES.map(name => [
+                    name,
+                    searchResults.filter(item => item.categories.includes(name)).length,
+               ])
+          ) as Record<TemplateFilterName, number>;
+
+          const totalResults = sorted.length;
+          const totalPages = Math.max(1, Math.ceil(totalResults / pageSize));
+
+          const currPage = Math.min(
+               Math.max(Number(searchParams.get("page")) || 1, 1),
+               totalPages
+          );
+
+          const start = (currPage - 1) * pageSize;
+
+          return {
+               visibleTemplates: sorted.slice(start, start + pageSize),
+               categoryCounts,
+               totalResults,
+               allCount: searchResults.length,
+               currPage,
+          };
+     }, [templates, query, category, sortType, pageSize, searchParams, locale]);
+     const [input, setInput] = useState(query);
+     const currFilter = category ?? "all";
+
+     useEffect(() => {
+          setInput(query);
+     }, [query]);
+
      function handleSort(value: SortType) {
-          setSortType(value)
           const params = new URLSearchParams(window.location.search)
           params.set("page", "1")
           if (value === "newest") {
@@ -54,20 +89,19 @@ export default function TemplatesMainContent({
           })
      }
      function handleSearch(value: string) {
-          setInput(value)
-          const params = new URLSearchParams(window.location.search)
-          params.set("page", "1")
-          if (value.trim()!=="") {
-               params.set("query", value.trim())
+          setInput(value);
+          const params = new URLSearchParams(window.location.search);
+          params.set("page", "1");
+          if (value.trim()) {
+               params.set("query", value.trim());
           } else {
-               params.delete("query")
+               params.delete("query");
           }
           router.replace(`${pathname}?${params.toString()}`, {
                scroll: false
-          })
+          });
      }
      function handleFilter(filter: "all" | TemplateFilterName) {
-          setCurrFilter(filter)
           const params = new URLSearchParams(window.location.search)
           params.set("page", "1")
           if (filter === "all") {
@@ -80,8 +114,7 @@ export default function TemplatesMainContent({
           })
      }
      function handleClearFilters() {
-          setInput("")
-          setCurrFilter("all")
+          setInput("");
           const params = new URLSearchParams(window.location.search)
           params.set("page", "1")
           params.delete("query")
@@ -91,9 +124,15 @@ export default function TemplatesMainContent({
           })
      }
      const isEmpty = input.trim() === "" && currFilter === "all";
-     const sortTxt = useTranslations("sort");
-     const t = useTranslations("templates");
-     const btnTxt = useTranslations("buttons")
+     const {t: sortTxt} = useTranslation(undefined,{
+          keyPrefix: "sort"
+     })
+     const {t} = useTranslation("content",{
+          keyPrefix: "templates"
+     });
+     const {t: btnTxt} = useTranslation(undefined,{
+          keyPrefix: "buttons"
+     })
      return (
           <SiteLayout>
                <section className="w-full min-h-[60dvh] flex items-center justify-center bg-radial-[at_6%_4%] from-[#0069a8] via-background to-background px-4">
@@ -146,7 +185,7 @@ export default function TemplatesMainContent({
                               onChange={value => handleSort(value as SortType)}
                               items={GET_SORT_VALUES(sortTxt)}
                          />
-                         <TemplatesList templates={templates} />
+                         <TemplatesList templates={visibleTemplates} />
                          <PaginationWithLinks
                               totalCount={totalResults}
                               pageSize={pageSize}

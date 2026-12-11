@@ -2,13 +2,15 @@ import type { Template } from "@/lib/types";
 import TemplateCard from "../cards/template";
 import { Empty, EmptyDescription, EmptyHeader, EmptyMedia, EmptyTitle } from "../ui/empty";
 import { Scissors } from "lucide-react";
-import { useTranslations } from "next-intl";
+import { useTranslation } from "react-i18next";
 
 interface TemplatesListProps{
      templates: Template[]
 }
 export default function TemplatesList({templates}: TemplatesListProps){
-     const t = useTranslations("templates.empty")
+     const {t} = useTranslation("content",{
+          keyPrefix: "templates.empty"
+     })
      return templates.length === 0 ? (
           <Empty>
                <EmptyHeader>

@@ -1,8 +1,9 @@
+"use client"
 import type { BlockquoteVariant, IBlockquoteBox } from "@/lib/types";
 import { cn } from "@/lib/utils";
 import React from "react";
 import {Info, Lightbulb, CircleAlert, TriangleAlert, ShieldAlert} from "lucide-react"
-import { useTranslations } from "next-intl";
+import { useTranslation } from "react-i18next";
 
 function extractTextFromReactNode(node: React.ReactNode): string {
      if (typeof node === "string") return node;
@@ -67,7 +68,9 @@ export function Blockquote({children}: BlockquoteProps){
      const match = rawText.match(/^\[!(\w+)\]\s*(.*)/i);
      const bqType = (match ? (match[1] as BlockquoteVariant) : "").toLowerCase();
      const variant = bqType ? variantMap[bqType as BlockquoteVariant] : null;
-     const t = useTranslations("blockquote")
+     const {t} = useTranslation(undefined,{
+          keyPrefix: "blockquote"
+     })
      return !variant ? (
           <blockquote className="mt-3.5 border-l-2 pl-6 italic text-sm md:text-base">{children}</blockquote>
      ) : (

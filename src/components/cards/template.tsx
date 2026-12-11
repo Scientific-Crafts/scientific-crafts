@@ -4,17 +4,22 @@ import Image from "next/image";
 import { Card, CardHeader, CardAction, CardTitle, CardFooter, CardDescription } from "../ui/card";
 import type { Template } from "@/lib/types";
 import { absoluteCDN } from "@/lib/utils";
-import { Link } from "@/i18n/navigation";
+import Link from "next/link";
 import { Calendar, Download } from "lucide-react";
-import { useLocale, useTranslations } from "next-intl";
+import { useLocale } from "@/i18n/locale";
+import { useTranslation } from "react-i18next";
 
 interface TemplateCardProps{
      data: Template
 }
 export default function TemplateCard({data}: TemplateCardProps){
-     const t = useTranslations("templates");
-     const btnTxt = useTranslations("buttons")
-     const locale = useLocale();
+     const {t} = useTranslation("content",{
+          keyPrefix: "templates"
+     });
+     const {t: btnTxt} = useTranslation(undefined,{
+          keyPrefix: "buttons"
+     })
+     const {locale} = useLocale();
      return (
           <Card className="relative mx-auto w-full max-w-sm pt-0">
                <Image

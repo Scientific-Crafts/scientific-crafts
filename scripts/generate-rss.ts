@@ -6,7 +6,7 @@ import { defaultLocale, locales } from "@/i18n/config"
 import type { LangCodeType } from "@/i18n/types"
 import { localePath } from "@/lib/helpers"
 
-const SITE_URL = "https://gitafizika.vercel.app"
+const SITE_URL = "https://scientific-crafts.github.io"
 
 const FEED_META = {
      hy: {
@@ -38,12 +38,12 @@ async function generateRSS(locale: LangCodeType) {
      const meta = FEED_META[locale]
      const prefix = localePath(locale)
      const feed = new Feed({
-          id: `${SITE_URL}${prefix || "/"}`,
+          id: `${SITE_URL}/`,
           title: meta.title,
           description: meta.description,
           generator: "Feed for Node.js",
           language: locale,
-          link: `${SITE_URL}${prefix || "/"}`,
+          link: `${SITE_URL}/`,
           image: `${SITE_URL}/app-icon.png`,
           favicon: `${SITE_URL}/favicon.ico`,
           copyright: `${meta.copyright}, ${new Date().getFullYear()}, ${meta.author}`,
@@ -60,7 +60,7 @@ async function generateRSS(locale: LangCodeType) {
      })
      const experiments = await getAllExperiments(locale)
      experiments.forEach(post => {
-          const url = `${SITE_URL}${localePath(locale,`/experiments/${post.slug}`)}`
+          const url = `${SITE_URL}/experiments/${post.slug}`
           feed.addItem({
                title: post.title,
                description: post.description,

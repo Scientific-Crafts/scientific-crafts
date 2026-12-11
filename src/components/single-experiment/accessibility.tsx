@@ -4,13 +4,15 @@ import { Button } from "@/components/ui/button";
 import type { SingleExperimentComponentProps } from "@/lib/types/experiment";
 import { absoluteURL, getErrorMessage } from "@/lib/utils";
 import { Share2 } from "lucide-react";
-import { useTranslations } from "next-intl";
+import { useTranslation } from "react-i18next";
 import { toast } from "sonner";
 
 export default function ExperimentAccessibility({experiment, slug}: SingleExperimentComponentProps & {
      slug: string
 }){
-     const t = useTranslations("experiments")
+     const {t} = useTranslation("content",{
+          keyPrefix: "experiments"
+     })
      const shareExperiment = async() => {
           try{
                await navigator.share({

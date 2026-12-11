@@ -3,11 +3,13 @@ import type { SingleExperimentComponentProps } from "@/lib/types/experiment";
 import { PlayCircle } from "lucide-react";
 import Image from "next/image";
 import { Separator } from "@/components/ui/separator";
-import { Link } from "@/i18n/navigation";
-import { useTranslations } from "next-intl";
+import Link from "next/link";
+import { useTranslation } from "react-i18next";
 
 export default function ExperimentSideInfo({experiment}: SingleExperimentComponentProps){
-     const t = useTranslations("experiments.side-info")
+     const {t} = useTranslation("content",{
+          keyPrefix: "experiments.side-info"
+     })
      return (
           <div className="space-y-4 relative lg:sticky mb-3 lg:mb-0 top-0 lg:top-21.25 h-fit">
                {experiment.requirements.length !== 0 && (

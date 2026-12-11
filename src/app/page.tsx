@@ -1,14 +1,13 @@
 import MainContent from "@/contents/main";
 import { getAllExperiments } from "@/lib/helpers/experiments";
-import { getAllTemplates, validateLocale } from "@/lib/helpers";
+import { getAllTemplates } from "@/lib/helpers";
+import { getLocale } from "@/i18n/get-locale";
 
-export const revalidate = 86400;
-
-export default async function Home({params}: LayoutProps<"/[locale]">) {
-  const {locale} = await params
+export default async function Home() {
+  const {locale} = await getLocale()
   const [templates, experiments] = await Promise.all([
     getAllTemplates(),
-    getAllExperiments(validateLocale(locale))
+    getAllExperiments(locale)
   ])
   return (
     <MainContent

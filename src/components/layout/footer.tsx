@@ -1,11 +1,14 @@
-import { Link } from "@/i18n/navigation";
+"use client"
+import Link from "next/link";
 import { Button } from "../ui/button";
 import {SiYoutube, SiGithub} from "react-icons/si"
-import { useTranslations } from "next-intl";
+import { useTranslation } from "react-i18next";
 
 export default function SiteFooter(){
      const year = new Date().getFullYear();
-     const t = useTranslations("footer")
+     const {t} = useTranslation("main",{
+          keyPrefix: "footer"
+     })
      return (
           <footer className="p-4 bg-primary/10 border-t shadow-md flex items-center justify-center">
                <div className="w-full max-w-360 flex flex-col sm:flex-row items-center justify-between gap-2 text-center md:text-left">

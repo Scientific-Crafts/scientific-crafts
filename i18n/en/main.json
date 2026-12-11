@@ -4,23 +4,6 @@
     "line2": "The project began in 2018 as a video series of scientific experiments and is now expanding into an interactive web platform, bringing experiments, explanations, and templates together in one accessible place.",
     "title": "About Us"
   },
-  "blockquote": {
-    "caution": "Caution",
-    "important": "Important",
-    "note": "Note",
-    "tip": "Tip",
-    "title": "Blockquote",
-    "warning": "Warning"
-  },
-  "buttons": {
-    "clear-filters": "Clear filters",
-    "details": "More details",
-    "download": "Download",
-    "follow-us": "Follow us",
-    "learn-more": "Learn more",
-    "search": "Search",
-    "watch-playlist": "Watch the platlist"
-  },
   "footer": {
     "all-rights-reserved": "All rights reserved",
     "github": "View on GitHub",
@@ -39,14 +22,6 @@
     "page-title": "Page not found",
     "title": "Oops... The page is not found"
   },
-  "pagination": {
-    "next": "Next",
-    "page-size": {
-      "label": "Page size",
-      "placeholder": "Choose a page size"
-    },
-    "prev": "Previous"
-  },
   "site": {
     "author": "Arsen G.",
     "desc": "Learn more about science, physics, chemistry, and STEM (science, technology, engineering, math) by testing lots of science experiments.",
@@ -56,14 +31,6 @@
       "absolute": "Scientific Crafts - Science, Physics, Chemistry, and more.",
       "short": "Scientific Crafts",
       "template": "%s | Scientific Crafts"
-    }
-  },
-  "sort": {
-    "newest": "By newest",
-    "oldest": "By oldest",
-    "title": {
-      "experiments": "Sort experiments",
-      "templates": "Sort templates"
     }
   }
 }

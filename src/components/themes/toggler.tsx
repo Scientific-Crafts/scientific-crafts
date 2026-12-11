@@ -4,10 +4,12 @@ import { Moon, Sun } from "lucide-react";
 import { useTheme } from "next-themes";
 
 import { Button } from "@/components/ui/button";
-import { useTranslations } from "next-intl";
+import { useTranslation } from "react-i18next";
 
 export default function ModeToggler() {
-  const t = useTranslations("site")
+  const {t} = useTranslation("main",{
+    keyPrefix: "site"
+  })
   const { setTheme, theme } = useTheme();
   return (
     <Button

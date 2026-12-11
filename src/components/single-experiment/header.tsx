@@ -3,10 +3,12 @@ import { Badge } from "@/components/ui/badge";
 import type { SingleExperimentComponentProps } from "@/lib/types/experiment";
 import { Calendar, Clock, Edit, FlaskConical, ShieldAlert, ShieldCheck, TestTube, TestTubes } from "lucide-react";
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip"
-import { useTranslations } from "next-intl";
+import { useTranslation } from "react-i18next";
 
 export default function ExperimentHeader({experiment}: SingleExperimentComponentProps){
-     const t = useTranslations("experiments")
+     const {t} = useTranslation("content",{
+          keyPrefix: "experiments"
+     })
      return (
           <section className="w-full min-h-[56dvh] flex items-center justify-center bg-radial-[at_6%_4%] from-[#0069a8] via-background to-background px-4">
                <div className="flex items-center justify-center flex-col gap-6 w-full max-w-360 text-center">

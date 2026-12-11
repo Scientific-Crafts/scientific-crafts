@@ -1,0 +1,35 @@
+{
+     "blockquote": {
+          "title": "Մեջբերում",
+          "note": "Նշում",
+          "tip": "Խորհուրդ",
+          "important": "Կարևոր",
+          "warning": "Ուշադրություն",
+          "caution": "Զգուշացում"
+     },
+     "buttons": {
+          "download": "Ներբեռնել",
+          "learn-more": "Իմանալ ավելին",
+          "details": "Մանրամասն",
+          "watch-playlist": "Դիտել փլեյլիստը",
+          "follow-us": "Հետևեք մեզ",
+          "search": "Որոնել",
+          "clear-filters": "Մաքրել ֆիլտրները"
+     },
+     "pagination": {
+          "next": "Առաջ",
+          "prev": "Ետ",
+          "page-size": {
+               "label": "Էջի չափը",
+               "placeholder": "Ընտրել էջի չափը"
+          }
+     },
+     "sort": {
+          "title": {
+               "experiments": "Դասավորել գիտափորձերը",
+               "templates": "Դասավորել շաբլոնները"
+          },
+          "newest": "Նորից դեպի հնի",
+          "oldest": "Հնից դեպի նոր"
+     }
+}

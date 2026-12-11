@@ -1,0 +1,35 @@
+{
+     "blockquote": {
+          "caution": "Caution",
+          "important": "Important",
+          "note": "Note",
+          "tip": "Tip",
+          "title": "Blockquote",
+          "warning": "Warning"
+     },
+     "buttons": {
+          "clear-filters": "Clear filters",
+          "details": "More details",
+          "download": "Download",
+          "follow-us": "Follow us",
+          "learn-more": "Learn more",
+          "search": "Search",
+          "watch-playlist": "Watch the platlist"
+     },
+     "pagination": {
+          "next": "Next",
+          "page-size": {
+               "label": "Page size",
+               "placeholder": "Choose a page size"
+          },
+          "prev": "Previous"
+     },
+     "sort": {
+          "newest": "By newest",
+          "oldest": "By oldest",
+          "title": {
+               "experiments": "Sort experiments",
+               "templates": "Sort templates"
+          }
+     }
+}

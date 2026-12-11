@@ -19,8 +19,7 @@ import {
 } from "@/components/ui/select";
 import { cn } from "@/lib/utils";
 import { Loader2 } from "lucide-react";
-import { useSearchParams } from "next/navigation"
-import { usePathname, useRouter } from "@/i18n/navigation"
+import { useSearchParams, usePathname, useRouter } from "next/navigation"
 
 export interface PaginationWithLinksProps {
   pageSizeSelectOptions?: {
@@ -61,7 +60,7 @@ export interface PaginationWithLinksProps {
  */
 
 import { Suspense } from "react";
-import { useTranslations } from "next-intl";
+import { useTranslation } from "react-i18next";
 
 export default function PaginationWithLinks(
   props: PaginationWithLinksProps
@@ -200,7 +199,9 @@ function PaginationWithLinksInner({
 
     return items;
   };
-  const t = useTranslations("pagination")
+  const {t} = useTranslation(undefined,{
+    keyPrefix: "pagination"
+  })
   return (
     <div className="flex flex-col md:flex-row items-center gap-3 w-full">
       {pageSizeSelectOptions && (
@@ -289,7 +290,9 @@ function SelectRowsPerPage({
   setPageSize: (newSize: number) => void;
   pageSize: number;
 }) {
-  const t = useTranslations("pagination.page-size")
+  const {t} = useTranslation(undefined,{
+    keyPrefix: "pagination.page-size"
+  })
   return (
     <div className="flex items-center gap-4">
       <span className="whitespace-nowrap text-sm">{t("label")}</span>

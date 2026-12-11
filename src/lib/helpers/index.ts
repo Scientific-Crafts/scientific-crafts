@@ -2,8 +2,6 @@ import type { Template } from "@/lib/types";
 import { absoluteCDN } from "../utils"
 import { cache } from "react";
 import { LangCodeType } from "@/i18n/types";
-import { hasLocale } from "next-intl";
-import { routing } from "@/i18n/routing";
 
 export const getAllTemplates = cache(async (): Promise<Template[]> => {
      try {
@@ -19,5 +17,4 @@ export const getAllTemplates = cache(async (): Promise<Template[]> => {
           return []
      }
 })
-export const validateLocale = (locale: string): LangCodeType => hasLocale(routing.locales,locale) ? locale : "hy"
 export const localePath = (locale: LangCodeType, pathname = "") =>`${locale === "hy" ? "" : `/${locale}`}${pathname}`

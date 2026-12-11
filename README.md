@@ -4,7 +4,7 @@
 <h1 align="center">Scientific Crafts</h1>
 <p align="center">A standalone science project featuring exciting experiments and templates that make physics, chemistry, STEM, and science more engaging.</p>
 <p align="center">
-     <a href="https://gitafizika.vercel.app/">Visit Website</a>
+     <a href="https://scientific-crafts.github.io/">Visit Website</a>
      &nbsp;&middot;&nbsp;
      <a href="https://github.com/Scientific-Crafts/scientific-crafts/issues/new?assignees=&labels=&template=bug_report.md&title=">Report bug</a>
      &nbsp;&middot;&nbsp;
@@ -92,7 +92,7 @@ Distributed under the MIT License. See [LICENSE.md][license-url] for more inform
 [code-of-conduct-url]: https://github.com/Scientific-Crafts/scientific-crafts/blob/main/CODE_OF_CONDUCT.md
 [contributing-url]: https://github.com/Scientific-Crafts/scientific-crafts/blob/main/CONTRIBUTING.md
 [changelog-url]: https://github.com/Scientific-Crafts/scientific-crafts/blob/main/CHANGELOG.md
-[website-url]: https://gitafizika.vercel.app/
+[website-url]: https://scientific-crafts.github.io/
 [version-shield]: https://img.shields.io/github/package-json/v/Scientific-Crafts/scientific-crafts?style=for-the-badge
 [vercel-stats-shield]: https://vercelbadge.vercel.app/api/Scientific-Crafts/scientific-crafts?style=for-the-badge
 
@@ -112,4 +112,4 @@ Distributed under the MIT License. See [LICENSE.md][license-url] for more inform
 
 <!-- External Links -->
 [github-url]: https://github.com/Arsen-2005
-[personal-site-url]: https://arsen-2005.vercel.app
+[personal-site-url]: https://arsen-2005.github.io

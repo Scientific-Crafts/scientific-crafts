@@ -1,12 +1,16 @@
 import { Button } from "@/components/ui/button";
 import { PlayCircle, RssIcon } from "lucide-react";
 import Image from "next/image";
-import { Link } from "@/i18n/navigation";
-import { useTranslations } from "next-intl";
+import Link from "next/link";
+import { useTranslation } from "react-i18next";
 
 export default function HeroSection(){
-     const t = useTranslations("site");
-     const btnTxt = useTranslations("buttons");
+     const {t} = useTranslation("main",{
+          keyPrefix: "site"
+     });
+     const {t: btnTxt} = useTranslation(undefined,{
+          keyPrefix: "buttons"
+     })
      return (
           <section id="hero" className="w-full min-h-dvh flex items-center justify-center bg-radial-[at_6%_4%] from-[#0069a8] via-background to-background scroll-mt-5 px-4">
                <div className="flex items-center justify-center flex-col gap-6 w-full max-w-360 text-center md:text-left">

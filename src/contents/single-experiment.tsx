@@ -1,3 +1,4 @@
+"use client"
 import SiteLayout from "@/components/layout";
 import ExperimentsList from "@/components/lists/experiments";
 import { Badge } from "@/components/ui/badge";
@@ -6,7 +7,7 @@ import MDXContent from "@/section/mdx-content";
 import ExperimentHeader from "@/components/single-experiment/header";
 import ExperimentSideInfo from "@/components/single-experiment/side-info";
 import ExperimentAccessibility from "@/components/single-experiment/accessibility";
-import { useTranslations } from "next-intl";
+import { useTranslation } from "react-i18next";
 
 interface SingleExperimentContentProps{
      experiment: Experiment,
@@ -14,7 +15,9 @@ interface SingleExperimentContentProps{
      slug: string
 }
 export default function SingleExperimentContent({experiment, related, slug}: SingleExperimentContentProps){
-     const t = useTranslations("experiments.single-experiment")
+     const {t} = useTranslation("content",{
+          keyPrefix: "experiments.single-experiment"
+     })
      return (
           <SiteLayout>
                <ExperimentHeader experiment={experiment}/>

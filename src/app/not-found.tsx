@@ -1,9 +1,9 @@
 import NotFoundContent from "@/contents/not-found";
+import { getServerTranslation } from "@/i18n/server";
 import { Metadata } from "next";
-import { getTranslations } from "next-intl/server";
 
 export const generateMetadata = async(): Promise<Metadata> => {
-     const t = await getTranslations("not-found");
+     const {t} = await getServerTranslation("main","not-found");
      return {
           title: t("title"),
           description: t("desc")

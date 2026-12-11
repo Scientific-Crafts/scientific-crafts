@@ -1,31 +1,26 @@
 import { TooltipProvider } from "@/components/ui/tooltip";
 import SingleExperimentContent from "@/contents/single-experiment";
+import { getLocale } from "@/i18n/get-locale";
+import { getServerTranslation } from "@/i18n/server";
 import { KEYWORDS } from "@/lib/constants/keywords";
-import { validateLocale } from "@/lib/helpers";
 import { getAllSlugs, getExperimentBySlug, getRelatedExperiments } from "@/lib/helpers/experiments";
 import { absoluteURL, createMetaAlternates } from "@/lib/utils";
 import { Metadata } from "next";
-import { getTranslations } from "next-intl/server";
 import { notFound } from "next/navigation";
 
 interface SingleExperimentPageProps{
-  params: Promise<{slug: string, locale: string}>
+  params: Promise<{slug: string}>
 }
-export const revalidate = 86400
 
-export const generateStaticParams = async ({
-     params: { locale: rawLocale }
-}: {
-     params: { locale: string }
-}) => {
-     const locale = validateLocale(rawLocale);
+export const generateStaticParams = async () => {
+     const {locale} = await getLocale()
      const allSlugs = await getAllSlugs(locale,50);
      return allSlugs.map(slug => ({slug}))
 }
 
 export const generateMetadata = async({params}: SingleExperimentPageProps): Promise<Metadata> => {
-     const {slug, locale: rawLocale} = await params;
-     const locale = validateLocale(rawLocale);
+     const {slug} = await params;
+     const {locale} = await getLocale()
      const currExperiment = await getExperimentBySlug(locale,slug);
      if(!currExperiment) return notFound();
      const ogSearchParams = new URLSearchParams({
@@ -33,7 +28,7 @@ export const generateMetadata = async({params}: SingleExperimentPageProps): Prom
           thumbnail: currExperiment.thumbnail,
           date: currExperiment.date
      })
-     const t = await getTranslations("site.title")
+     const {t} = await getServerTranslation("main","site.title")
      return {
           title: currExperiment.title,
           description: currExperiment.description,
@@ -41,7 +36,7 @@ export const generateMetadata = async({params}: SingleExperimentPageProps): Prom
           authors: [
                {
                     name: "Arsen G.",
-                    url: "https://arsen-2005.vercel.app/"
+                    url: "https://arsen-2005.github.io"
                }
           ],
           openGraph: {
@@ -66,13 +61,13 @@ export const generateMetadata = async({params}: SingleExperimentPageProps): Prom
                     height: 630
                }]
           },
-          alternates: createMetaAlternates(locale,`/experiments/${slug}`)
+          alternates: createMetaAlternates(`/experiments/${slug}`)
      }
 }
 
 export default async function SingleExperimentPage({params}: SingleExperimentPageProps){
-     const {slug, locale: rawLocale} = await params;
-     const locale = validateLocale(rawLocale);
+     const {slug} = await params;
+     const {locale} = await getLocale()
      const currExperiment = await getExperimentBySlug(locale,slug);
      if(!currExperiment) notFound();
      const relatedExperiments = await getRelatedExperiments(locale,slug, currExperiment.tags)

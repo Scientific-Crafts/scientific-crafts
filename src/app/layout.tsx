@@ -1,13 +1,13 @@
 import type { Metadata, Viewport } from "next";
 import { Geist, Geist_Mono, Inter } from "next/font/google";
-import "../globals.css";
+import "./globals.css";
 import "katex/dist/katex.min.css"
 import { absoluteURL, cn, createMetaAlternates } from "@/lib/utils";
 import { ThemeProvider } from "@/components/themes/provider";
 import { KEYWORDS } from "@/lib/constants/keywords";
-import { NextIntlClientProvider } from "next-intl";
-import { getTranslations } from "next-intl/server";
-import { validateLocale } from "@/lib/helpers";
+import { getLocale } from "@/i18n/get-locale";
+import { getServerTranslation } from "@/i18n/server";
+import I18NProvider from "@/i18n/provider";
 
 const geistHeading = Geist({subsets:['latin'],variable:'--font-heading'});
 
@@ -23,10 +23,9 @@ const geistMono = Geist_Mono({
   subsets: ["latin"],
 });
 
-export const generateMetadata = async({params}: LayoutProps<"/[locale]">): Promise<Metadata> => {
-  const {locale: rawLocale} = await params;
-  const t = await getTranslations("site")
-  const locale = validateLocale(rawLocale)
+export const generateMetadata = async(): Promise<Metadata> => {
+  const {locale} = await getLocale()
+  const {t} = await getServerTranslation("main","site")
   return {
     metadataBase: new URL(absoluteURL()),
     title: {
@@ -77,8 +76,8 @@ export const viewport: Viewport = {
   themeColor: "#0069a8"
 }
 
-export default async function RootLayout({ children, params }: LayoutProps<"/[locale]">) {
-  const {locale} = await params
+export default async function RootLayout({ children }: {children: React.ReactNode}) {
+  const {locale} = await getLocale()
   return (
     <html
       suppressHydrationWarning
@@ -86,7 +85,7 @@ export default async function RootLayout({ children, params }: LayoutProps<"/[lo
       className={cn("h-full", "antialiased", geistSans.variable, geistMono.variable, "font-sans", inter.variable, geistHeading.variable)}
     >
       <body className="min-h-full flex flex-col">
-        <NextIntlClientProvider>
+        <I18NProvider>
           <ThemeProvider
             attribute="class"
             defaultTheme="system"
@@ -95,7 +94,7 @@ export default async function RootLayout({ children, params }: LayoutProps<"/[lo
           >
             {children}
           </ThemeProvider>
-        </NextIntlClientProvider>
+        </I18NProvider>
       </body>
     </html>
   );
