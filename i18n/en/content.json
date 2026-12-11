@@ -2,7 +2,7 @@
      "experiments": {
           "all": {
                "original": "All",
-               "with-count": "All ({total, number})"
+               "with-count": "All ({{total}})"
           },
           "breadcrumb": {
                "experiments": "Science Experiments",
@@ -45,7 +45,7 @@
           },
           "side-info": {
                "requirements": "You'll need",
-               "watch-video": "Watch the video {title}"
+               "watch-video": "Watch the video {{title}}"
           },
           "single-experiment": {
                "keywords": "Keywords",
@@ -54,7 +54,7 @@
           "title": "Science Experiments"
      },
      "templates": {
-          "all": "All ({total, number})",
+          "all": "All ({{total}})",
           "desc": "Special templates for doing science experiments",
           "empty": {
                "desc": "At this moment, the templates have not yet been published.",
@@ -67,13 +67,14 @@
                "physics": "Physics",
                "surface-chemistry": "Surface Chemistry"
           },
-          "page": "{count, plural, one {# page} other {# pages}}",
+          "page_one": "{{count}} page",
+          "page_other": "{{count}} pages",
           "search": "Search templates...",
           "title": "Templates"
      },
      "search": {
-          "desc": "Explore the {total, number} scientific experiments tagged with “{query}”",
-          "title": "The best {total, number} scientific experiments tagged \"{query}\" – Updated {year, number}",
+          "desc": "Explore the {{total}} scientific experiments tagged with “{{query}}”",
+          "title": "The best {{total}} scientific experiments tagged \"{{query}}\" – Updated {{year}}",
           "validation": {
                "too-long": "The query is too short",
                "too-short": "The query is too long"

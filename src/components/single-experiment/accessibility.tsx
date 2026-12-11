@@ -1,6 +1,7 @@
 "use client"
 import { Breadcrumb, BreadcrumbList, BreadcrumbItem, BreadcrumbLink, BreadcrumbSeparator, BreadcrumbPage } from "@/components/ui/breadcrumb";
 import { Button } from "@/components/ui/button";
+import { useLocale } from "@/i18n/locale";
 import type { SingleExperimentComponentProps } from "@/lib/types/experiment";
 import { absoluteURL, getErrorMessage } from "@/lib/utils";
 import { Share2 } from "lucide-react";
@@ -10,6 +11,7 @@ import { toast } from "sonner";
 export default function ExperimentAccessibility({experiment, slug}: SingleExperimentComponentProps & {
      slug: string
 }){
+     const {locale} = useLocale()
      const {t} = useTranslation("content",{
           keyPrefix: "experiments"
      })
@@ -17,7 +19,7 @@ export default function ExperimentAccessibility({experiment, slug}: SingleExperi
           try{
                await navigator.share({
                     title: experiment.title,
-                    url: absoluteURL(`/experiments/${slug}`)
+                    url: absoluteURL(`/${locale}/experiments/${slug}`)
                })
                toast.success(t("share.success"))
           } catch (err: unknown) {

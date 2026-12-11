@@ -25,7 +25,7 @@ export default function ExperimentSideInfo({experiment}: SingleExperimentCompone
                {experiment.videoUrl && (
                     <>
                     <Separator/>
-                    <Link
+                    <a
                          href={experiment.videoUrl}
                          target="_blank"
                          rel="noopener noreferrer nofollow"
@@ -44,7 +44,7 @@ export default function ExperimentSideInfo({experiment}: SingleExperimentCompone
                          <div className="absolute inset-0 flex items-center justify-center rounded-md bg-background/50 dark:bg-background/75">
                               <PlayCircle className="size-12 text-primary transition-transform group-hover:scale-110" />
                          </div>
-                         </Link>
+                         </a>
                     </>
                )}
           </div>

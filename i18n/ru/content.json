@@ -2,7 +2,7 @@
      "experiments": {
           "all": {
                "original": "Все",
-               "with-count": "Все ({total, number})"
+               "with-count": "Все ({{total}})"
           },
           "breadcrumb": {
                "experiments": "Научные эксперименты",
@@ -45,7 +45,7 @@
           },
           "side-info": {
                "requirements": "Вам понадобится",
-               "watch-video": "Посмотрите видео {title}"
+               "watch-video": "Посмотрите видео {{title}}"
           },
           "single-experiment": {
                "keywords": "Ключевое слова",
@@ -54,15 +54,15 @@
           "title": "Научные эксперименты"
      },
      "search": {
-          "desc": "Изучите {total, number} научных экспериментов, помеченных тегом \"{query}\"",
-          "title": "Лучшие {total, number} научных экспериментов, помеченных тегом \"{query}\" - Обновлено {year, number} г.",
+          "desc": "Изучите {{total}} научных экспериментов, помеченных тегом \"{{query}}\"",
+          "title": "Лучшие {{total}} научных экспериментов, помеченных тегом \"{{query}}\" - Обновлено {{year}} г.",
           "validation": {
                "too-long": "Запрос слишком короткий",
                "too-short": "Запрос слишком длинный"
           }
      },
      "templates": {
-          "all": "Все ({total, number})",
+          "all": "Все ({{total}})",
           "desc": "Специальные шаблоны для проведения экспериментов",
           "empty": {
                "desc": "На данный момент шаблоны еще не опубликованы.",
@@ -75,7 +75,10 @@
                "physics": "Физика",
                "surface-chemistry": "Химия поверхностей"
           },
-          "page": "{count, plural, one {# страница} two {# страницы} few {# страницы} other {# страниц} } ",
+          "page_one": "{{count}} страница",
+          "page_two": "{{count}} страницы",
+          "page_few": "{{count}} страницы",
+          "page_other": "{{count}} страниц",
           "search": "Поиск шаблонов...",
           "title": "Шаблоны"
      }

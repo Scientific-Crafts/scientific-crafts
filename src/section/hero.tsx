@@ -1,10 +1,12 @@
 import { Button } from "@/components/ui/button";
+import { useLocale } from "@/i18n/locale";
 import { PlayCircle, RssIcon } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 import { useTranslation } from "react-i18next";
 
 export default function HeroSection(){
+     const {locale} = useLocale()
      const {t} = useTranslation("main",{
           keyPrefix: "site"
      });
@@ -22,10 +24,10 @@ export default function HeroSection(){
                               <Link href="/#about">{btnTxt("learn-more")}</Link>
                          </Button>
                          <Button variant="secondary" asChild className="flex-1">
-                              <Link href="https://youtube.com/playlist?list=PLSI6KSDJfq-J6OxBprsyMjWmmLym2o7T3" target="_blank" rel="noopener noreferrer nofollow">
+                              <a href="https://youtube.com/playlist?list=PLSI6KSDJfq-J6OxBprsyMjWmmLym2o7T3" target="_blank" rel="noopener noreferrer nofollow">
                                    <PlayCircle/>
                                    {btnTxt("watch-playlist")}
-                              </Link>
+                              </a>
                          </Button>
                          <Button variant="outline" size="icon" title={btnTxt("follow-us")} asChild>
                               <Link href="/rss.xml" target="_blank" rel="noopener nofollow noreferrer">

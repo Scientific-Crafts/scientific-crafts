@@ -60,7 +60,7 @@ async function generateRSS(locale: LangCodeType) {
      })
      const experiments = await getAllExperiments(locale)
      experiments.forEach(post => {
-          const url = `${SITE_URL}/experiments/${post.slug}`
+          const url = `${SITE_URL}/${locale}/experiments/${post.slug}`
           feed.addItem({
                title: post.title,
                description: post.description,

@@ -40,7 +40,8 @@ export enum HeaderLink{
 export interface IHeaderLink{
      alias: HeaderLink,
      link: string,
-     Icon: LucideIcon
+     Icon: LucideIcon,
+     locale: boolean
 }
 
 export type TemplateFilterName = typeof TEMPLATE_FILTER_NAMES[number];

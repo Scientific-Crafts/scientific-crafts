@@ -43,10 +43,10 @@ export default function TemplateCard({data}: TemplateCardProps){
                </CardHeader>
                <CardFooter>
                     <Button className="w-full" asChild>
-                         <Link href={absoluteCDN(`/pdf/${locale}/${data.file}`)} download={data.slug}>
+                         <a href={absoluteCDN(`/pdf/${locale}/${data.file}`)} download={data.slug}>
                               <Download/>
                               {btnTxt("download")}
-                         </Link>
+                         </a>
                     </Button>
                </CardFooter>
           </Card>

@@ -8,6 +8,7 @@ import { Button } from "@/components/ui/button";
 import { ButtonGroup } from "@/components/ui/button-group";
 import { Label } from "@/components/ui/label";
 import { Switch } from "@/components/ui/switch";
+import { useLocale } from "@/i18n/locale";
 import { GET_DEFAULT_VALUE, DIFFICULTIES, DURATIONS, GET_SORT_VALUES, EXPERIMENT_FILTER_NAMES } from "@/lib/constants";
 import { getSearchSchema } from "@/lib/schemas";
 import type { SearchPageMode, SearchType, SortType, ExperimentFilterName, ExperimentDifficulty, ExperimentDuration } from "@/lib/types";
@@ -194,8 +195,9 @@ export default function ExperimentsMainContent({
                scroll: false
           })
      }
+     const {locale} = useLocale()
      const onSubmit = ({query}: SearchType) => {
-          router.push(`/search/${encodeURIComponent(query.trim())}`);
+          router.push(`/${locale}/search/${encodeURIComponent(query.trim())}`);
      }
      const isEmpty = input.trim() === "" && currFilter === "all" && !difficulty && !duration && !selfGuided;
      const {t} = useTranslation("content",{

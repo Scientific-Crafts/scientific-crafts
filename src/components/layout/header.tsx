@@ -11,15 +11,17 @@ import { FileText, FlaskConical, Home, Menu, Scissors, X } from "lucide-react";
 import LanguageSwitcher from "../lang-switcher";
 import { HeaderLink, IHeaderLink } from "@/lib/types";
 import { useTranslation } from "react-i18next";
+import { useLocale } from "@/i18n/locale";
 
 const LINKS: IHeaderLink[] = [
-     { alias: HeaderLink.Main, link: "/#hero", Icon: Home },
-     { alias: HeaderLink.About, link: "/#about", Icon: FileText },
-     { alias: HeaderLink.Experiments, link: "/experiments", Icon: FlaskConical },
-     { alias: HeaderLink.Templates, link: "/templates", Icon: Scissors },
+     { alias: HeaderLink.Main, link: "/#hero", Icon: Home, locale: false },
+     { alias: HeaderLink.About, link: "/#about", Icon: FileText, locale: false },
+     { alias: HeaderLink.Experiments, link: "/experiments", Icon: FlaskConical, locale: true },
+     { alias: HeaderLink.Templates, link: "/templates", Icon: Scissors, locale: false },
 ]
 
 export default function SiteHeader(){
+     const {locale} = useLocale()
      const [isScrolled, setIsScrolled] = useState(false);
      const [isHovered, setIsHovered] = useState(false);
      const currTheme = useCurrentTheme()
@@ -50,7 +52,7 @@ export default function SiteHeader(){
                          {LINKS.map((link,i)=>(
                               <li key={`link-${i+1}`}>
                                    <Button variant={isScrolled ? "link" : "ghost"} className="text-base" asChild>
-                                        <Link href={link.link} onClick={()=>setIsOpened(false)}>{t(link.alias)}</Link>
+                                        <Link href={link.locale ? `/${locale}${link.link}` : link.link} onClick={()=>setIsOpened(false)}>{t(link.alias)}</Link>
                                    </Button>
                               </li>
                          ))}
@@ -75,7 +77,7 @@ export default function SiteHeader(){
                          {LINKS.map((link,i)=>(
                               <li key={`link-${i+1}`} className="flex gap-2 items-center">
                                    <Button variant="ghost" className="text-base gap-3" asChild>
-                                        <Link href={link.link} onClick={()=>setIsOpened(false)}>
+                                        <Link href={link.locale ? `/${locale}${link.link}` : link.link} onClick={()=>setIsOpened(false)}>
                                              <link.Icon className="size-5 text-primary"/>
                                              {t(link.alias)}
                                         </Link>

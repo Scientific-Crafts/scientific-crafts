@@ -1,4 +1,5 @@
-import { defaultLocale } from "@/i18n/config";
+import experiment from "@/components/cards/experiment";
+import { defaultLocale, locales } from "@/i18n/config";
 import { getAllExperiments,  getAllTags } from "@/lib/helpers/experiments";
 import { absoluteURL } from "@/lib/utils";
 import { MetadataRoute } from "next";
@@ -12,16 +13,34 @@ export default async function Sitemap(): Promise<MetadataRoute.Sitemap> {
      ]);
      const now = new Date()
      const experiments: MetadataRoute.Sitemap = allExperiments.map(experiment=>({
-          url: absoluteURL(`/experiments/${experiment.slug}`),
+          url: absoluteURL(`/${defaultLocale}/experiments/${experiment.slug}`),
           lastModified: experiment.editDate ?? experiment.date,
           changeFrequency: "weekly",
           priority: 0.8,
+          alternates: {
+               languages: {
+                    "x-default": absoluteURL(`/${defaultLocale}/experiments/${experiment.slug}`),
+                    ...Object.fromEntries(locales.map(lang=>[
+                         lang,
+                         absoluteURL(`/${lang}/experiments/${experiment.slug}`)
+                    ]))
+               }
+          }
      }))
      const searchPages = allTags.map(val=>({
-          url: absoluteURL(`/search/${encodeURIComponent(val)}`),
+          url: absoluteURL(`/${defaultLocale}/search/${encodeURIComponent(val)}`),
           lastModified: now.toISOString().slice(0, 10),
           changeFrequency: "weekly",
           priority: 0.7,
+          alternates: {
+               languages: {
+                    "x-default": absoluteURL(`/${defaultLocale}/search/${encodeURIComponent(val)}`),
+                    ...Object.fromEntries(locales.map(lang=>[
+                         lang,
+                         absoluteURL(`/${lang}/search/${encodeURIComponent(val)}`)
+                    ]))
+               }
+          }
      })) as MetadataRoute.Sitemap
      return [
           {

@@ -15,14 +15,14 @@ export default function SiteFooter(){
                     <p>&copy; {year} | {t("all-rights-reserved")}</p>
                     <div className="flex items-center gap-2">
                          <Button variant="ghost" size="icon-lg" title={t("youtube")} asChild>
-                              <Link href="https://www.youtube.com/playlist?list=PLSI6KSDJfq-J6OxBprsyMjWmmLym2o7T3" target="_blank" rel="noreferrer noopener nofollow">
+                              <a href="https://www.youtube.com/playlist?list=PLSI6KSDJfq-J6OxBprsyMjWmmLym2o7T3" target="_blank" rel="noreferrer noopener nofollow">
                                    <SiYoutube className="size-5 text-destructive"/>
-                              </Link>
+                              </a>
                          </Button>
                          <Button variant="ghost" size="icon-lg" title={t("github")} asChild>
-                              <Link href="https://github.com/Scientific-Crafts" target="_blank" rel="noreferrer noopener nofollow">
+                              <a href="https://github.com/Scientific-Crafts" target="_blank" rel="noreferrer noopener nofollow">
                                    <SiGithub className="size-5"/>
-                              </Link>
+                              </a>
                          </Button>
                     </div>
                </div>

@@ -22,7 +22,7 @@
           },
           "side-info": {
                "requirements": "Ձեզ անհրաժեշտ են",
-               "watch-video": "Դիտել {title} տեսանյութը"
+               "watch-video": "Դիտել {{title}} տեսանյութը"
           },
           "difficulties": {
                "title": "Բարդություն",
@@ -38,7 +38,7 @@
           },
           "all": {
                "original": "Բոլորը",
-               "with-count": "Բոլորը ({total, number})"
+               "with-count": "Բոլորը ({{total}})"
           },
           "filters": {
                "physics": "Ֆիզիկա",
@@ -54,8 +54,8 @@
           }
      },
      "search": {
-          "title": "«{query}» պիտակով նշված լավագույն {total, number} գիտական փորձեր - Թարմացված {year, number}թ․",
-          "desc": "Ուսումնասիրեք «{query}» պիտակով նշված {total, number} գիտական փորձերը",
+          "title": "«{{query}}» պիտակով նշված լավագույն {{total}} գիտական փորձեր - Թարմացված {{year}}թ․",
+          "desc": "Ուսումնասիրեք «{{query}}» պիտակով նշված {{total}} գիտական փորձերը",
           "validation": {
                "too-long": "Հարցումը շատ կարճ է",
                "too-short": "Հարցումը շատ երկար է"
@@ -68,7 +68,7 @@
                "title": "Շաբլոններ չկան",
                "desc": "Այս պահին շաբլոնները դեռ չեն հրապարակվել։"
           },
-          "page": "{count, number} էջ",
+          "page": "{{count}} էջ",
           "filters": {
                "physics": "Ֆիզիկա",
                "optical-illusion": "Տեսողական պատրանք",
@@ -77,6 +77,6 @@
                "surface-chemistry": "Մակերևութային քիմիա"
           },
           "search": "Որոնել շաբլոններ...",
-          "all": "Բոլորը ({total, number})"
+          "all": "Բոլորը ({{total}})"
      }  
 }

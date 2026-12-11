@@ -6,11 +6,13 @@ import { Card, CardHeader, CardAction, CardTitle, CardDescription, CardFooter } 
 import type { ExperimentMetadata } from "@/lib/types/experiment";
 import Link from "next/link";
 import { useTranslation } from "react-i18next";
+import { useLocale } from "@/i18n/locale";
 
 interface ExperimentCardProps{
      data: ExperimentMetadata
 }
 export default function ExperimentCard({data}: ExperimentCardProps){
+     const {locale} = useLocale()
      const {t: btnTxt} = useTranslation(undefined,{
           keyPrefix: "buttons"
      })
@@ -35,7 +37,7 @@ export default function ExperimentCard({data}: ExperimentCardProps){
                </CardHeader>
                <CardFooter>
                     <Button className="w-full" asChild>
-                         <Link href={`/experiments/${data.slug}`}>
+                         <Link href={`/${locale}/experiments/${data.slug}`}>
                               {btnTxt("learn-more")}
                          </Link>
                     </Button>
