@@ -20,7 +20,6 @@
 [![project_license][license-shield]][license-url]
 ![GitHub Created At][created-at-shield]
 ![GitHub repo size][repo-size-shield]
-![Vercel Deployment][vercel-stats-shield]
 
 <details>
      <summary>Table of Contents</summary>
@@ -53,7 +52,6 @@ The project began in 2018 as a video series of science experiments, and is now e
 - [![ShadCN UI][shadcn-shield]][shadcn-url]
 - [![Tailwind CSS][tailwind-shield]][tailwind-url]
 - [![TypeScript][typescript-shield]][typescript-url]
-- [![Vercel][vercel-shield]][vercel-url]
 - [![React][react-shield]][react-url]
 
 ## Versioning
@@ -94,7 +92,6 @@ Distributed under the MIT License. See [LICENSE.md][license-url] for more inform
 [changelog-url]: https://github.com/Scientific-Crafts/scientific-crafts/blob/main/CHANGELOG.md
 [website-url]: https://scientific-crafts.github.io/
 [version-shield]: https://img.shields.io/github/package-json/v/Scientific-Crafts/scientific-crafts?style=for-the-badge
-[vercel-stats-shield]: https://vercelbadge.vercel.app/api/Scientific-Crafts/scientific-crafts?style=for-the-badge
 
 <!-- Languages -->
 [nextjs-shield]: https://img.shields.io/badge/next%20js-000000?style=for-the-badge&logo=nextdotjs&logoColor=white
@@ -105,8 +102,6 @@ Distributed under the MIT License. See [LICENSE.md][license-url] for more inform
 [tailwind-url]: https://tailwindcss.com/
 [typescript-shield]: https://img.shields.io/badge/TypeScript-007ACC?style=for-the-badge&logo=typescript&logoColor=white
 [typescript-url]: https://www.typescriptlang.org
-[vercel-shield]: https://img.shields.io/badge/Vercel-000000?style=for-the-badge&logo=vercel&logoColor=white
-[vercel-url]: https://vercel.com/
 [react-shield]: https://img.shields.io/badge/react-%2320232a.svg?style=for-the-badge&logo=react&logoColor=%2361DAFB
 [react-url]: https://react.dev/
 
