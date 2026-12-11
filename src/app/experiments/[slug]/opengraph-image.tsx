@@ -42,7 +42,7 @@ export default async function Image({
           width: "60%",
           backgroundColor: "#090b0c",
           ...(thumbnail && {
-            backgroundImage: `url(${absoluteURL(thumbnail)})`,
+            backgroundImage: `url(${thumbnail})`,
             backgroundRepeat: "no-repeat",
             backgroundPosition: "center",
             backgroundSize: "cover",

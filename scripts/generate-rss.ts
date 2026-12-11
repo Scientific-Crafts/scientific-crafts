@@ -68,7 +68,7 @@ async function generateRSS(locale: LangCodeType) {
                link: url,
                date: new Date(post.date),
                category: post.categories.map(name => ({ name })),
-               image: `${SITE_URL}${post.thumbnail}`,
+               image: post.thumbnail,
                author: [{
                     link: "https://github.com/Arsen-2005",
                     name: meta.author
