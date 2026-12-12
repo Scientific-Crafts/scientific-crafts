@@ -69,6 +69,7 @@ export const generateMetadata = async(): Promise<Metadata> => {
         height: 630
       }]
     },
+    verification: { google: "B3wgw0NpsxOO-CWE9XP1qhgbmtl-tDhXe1n1-wzaf3o" }
   }
 };
 
